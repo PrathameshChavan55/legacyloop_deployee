@@ -15,12 +15,12 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Then open **http://localhost:3000**.
+Then open **http://184.73.208.20:3000**.
 
 | Sign in as | Default Email (configurable in .env) | Default Password (configurable in .env) |
 | --- | --- | --- |
-| Administrator | `admin@legacyloop.local` | `AdminSecure123!` |
-| Placement staff | `staff@legacyloop.local` | `StaffSecure123!` |
+| Administrator | `admin@legacyloop.com` | `AdminSecure123!` |
+| Placement staff | `staff@legacyloop.com` | `StaffSecure123!` |
 
 *Note: Student and Alumni accounts are not seeded by default. Real users should register normally.*
 
