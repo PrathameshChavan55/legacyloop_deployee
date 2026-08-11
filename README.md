@@ -17,12 +17,12 @@ docker compose up --build
 
 Then open **http://localhost:3000**.
 
-| Sign in as | Email | Password |
+| Sign in as | Default Email (configurable in .env) | Default Password (configurable in .env) |
 | --- | --- | --- |
-| Student | `student@legacyloop.local` | `Passw0rd!` |
-| Alumnus | `alumni@legacyloop.local` | `Passw0rd!` |
-| Placement staff | `staff@legacyloop.local` | `Passw0rd!` |
-| Administrator | `admin@legacyloop.local` | `Passw0rd!` |
+| Administrator | `admin@legacyloop.local` | `AdminSecure123!` |
+| Placement staff | `staff@legacyloop.local` | `StaffSecure123!` |
+
+*Note: Student and Alumni accounts are not seeded by default. Real users should register normally.*
 
 Nothing external is required. With no mail server the verification codes are printed to the
 user-service log; with no Razorpay key checkout completes in stub mode; with no Gemini key the
