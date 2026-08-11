@@ -66,6 +66,10 @@ services:
       RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-rzp_test_TMEV0G3YJ6WaUZ}
       RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-ndeXGu0RJi21XAXq3RRgoxEs}
       SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@legacyloop.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-AdminSecure123!}
+      STAFF_EMAIL: ${STAFF_EMAIL:-staff@legacyloop.local}
+      STAFF_PASSWORD: ${STAFF_PASSWORD:-StaffSecure123!}
     ports:
       - '8081:8081'
     depends_on:

@@ -40,7 +40,17 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class DataSeeder {
 
-    private static final String DEMO_PASSWORD = "Passw0rd!";
+    @Value("${ADMIN_EMAIL:admin@legacyloop.local}")
+    private String adminEmail;
+
+    @Value("${ADMIN_PASSWORD:AdminSecure123!}")
+    private String adminPassword;
+
+    @Value("${STAFF_EMAIL:staff@legacyloop.local}")
+    private String staffEmail;
+
+    @Value("${STAFF_PASSWORD:StaffSecure123!}")
+    private String staffPassword;
 
     private final InstitutionRepository institutions;
     private final AcademicUnitRepository academics;
@@ -86,44 +96,9 @@ public class DataSeeder {
         batch.setPlacementOpen(true);
         batch = academics.save(batch);
 
-        User admin = createUser(institution.getId(), "admin@legacyloop.local", "Platform", "Admin",
-                Roles.ROLE_ADMIN, null);
-        createUser(institution.getId(), "staff@legacyloop.local", "Priya", "Nair", Roles.ROLE_STAFF, null);
-        User student = createUser(institution.getId(), "student@legacyloop.local", "Rahul", "Deshmukh",
-                Roles.ROLE_STUDENT, "DT202601");
-        User alumnus = createUser(institution.getId(), "alumni@legacyloop.local", "Anita", "Rao",
-                Roles.ROLE_ALUMNI, null);
-
-        studentProfiles.save(StudentProfile.builder()
-                .userId(student.getId())
-                .institutionId(institution.getId())
-                .departmentId(department.getId())
-                .programId(program.getId())
-                .batchId(batch.getId())
-                .cgpa(new BigDecimal("8.40"))
-                .graduationYear(2027)
-                .headline("Full-stack developer in the making")
-                .about("Building web applications with Spring Boot and React.")
-                .location("Pune")
-                .skills(new java.util.LinkedHashSet<>(List.of("Java", "Spring Boot", "React", "SQL")))
-                .build());
-
-        alumniProfiles.save(AlumniProfile.builder()
-                .userId(alumnus.getId())
-                .institutionId(institution.getId())
-                .programId(program.getId())
-                .graduationYear(2020)
-                .currentCompany("Infotech Labs")
-                .currentDesignation("Senior Software Engineer")
-                .currentLocation("Bengaluru")
-                .industry("Software")
-                .totalExperienceMonths(62)
-                .headline("Backend engineer, happy to refer")
-                .skills(new java.util.LinkedHashSet<>(List.of("Java", "Microservices", "AWS")))
-                .willingToRefer(true)
-                .availableForMentorship(true)
-                .mentorshipAreas("System design, interview preparation")
-                .build());
+        User admin = createUser(institution.getId(), adminEmail, "Platform", "Admin",
+                Roles.ROLE_ADMIN, null, adminPassword);
+        createUser(institution.getId(), staffEmail, "Priya", "Nair", Roles.ROLE_STAFF, null, staffPassword);
 
         plans.saveAll(List.of(
                 Plan.builder().code("MONTHLY").name("Premium Monthly")
@@ -142,7 +117,7 @@ public class DataSeeder {
         List.of("Java", "Spring Boot", "React", "SQL", "Python", "Microservices", "AWS", "Docker")
                 .forEach(name -> skills.save(Skill.builder().name(name).approved(true).usageCount(1).build()));
 
-        log.info("Demo data ready. Sign in as {} with password {}", admin.getEmail(), DEMO_PASSWORD);
+        log.info("Demo data ready. Sign in as {} (Admin) and {} (Staff).", admin.getEmail(), staffEmail);
     }
 
     private AcademicUnit unit(Long institutionId, Type type, String code, String name, Long parentId) {
@@ -151,10 +126,10 @@ public class DataSeeder {
     }
 
     private User createUser(Long institutionId, String email, String firstName, String lastName,
-                            String role, String identifier) {
+                            String role, String identifier, String password) {
         return users.save(User.builder()
                 .email(email)
-                .password(passwordEncoder.encode(DEMO_PASSWORD))
+                .password(passwordEncoder.encode(password))
                 .firstName(firstName)
                 .lastName(lastName)
                 .status(UserStatus.ACTIVE)
