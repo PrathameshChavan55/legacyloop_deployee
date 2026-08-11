@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+/*
+ * The whole design system: a handful of tokens and four component classes.
+ *
+ * The original carried a theme provider, a token file, a class-variance-authority variant map and
+ * a dozen wrapper components to arrive at the same buttons. Tailwind already is the design system;
+ * this file only names the few decisions that repeat.
+ */
+@theme {
+  --color-brand-50: #eef2ff;
+  --color-brand-100: #e0e7ff;
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-brand-700: #4338ca;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+  }
+  h1, h2, h3 {
+    @apply text-slate-900 font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-slate-200 rounded-xl shadow-sm;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 px-3 py-2 text-sm
+           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent
+           disabled:bg-slate-100 disabled:text-slate-500;
+  }
+  .label {
+    @apply block text-sm font-medium text-slate-700 mb-1;
+  }
+  .link {
+    @apply text-brand-600 hover:text-brand-700 hover:underline;
+  }
+}
