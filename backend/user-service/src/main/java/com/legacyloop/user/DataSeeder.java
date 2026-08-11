@@ -40,13 +40,13 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class DataSeeder {
 
-    @Value("${ADMIN_EMAIL:admin@legacyloop.local}")
+    @Value("${ADMIN_EMAIL:admin@legacyloop.com}")
     private String adminEmail;
 
     @Value("${ADMIN_PASSWORD:AdminSecure123!}")
     private String adminPassword;
 
-    @Value("${STAFF_EMAIL:staff@legacyloop.local}")
+    @Value("${STAFF_EMAIL:staff@legacyloop.com}")
     private String staffEmail;
 
     @Value("${STAFF_PASSWORD:StaffSecure123!}")
